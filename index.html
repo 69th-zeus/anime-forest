@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Forgotten Knight · Anime Forest</title>
+  <style>
+    :root { --ink: #ece6d8; --dim: #9aa39b; --bg: #141816; --line: rgba(236, 230, 216, .18); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: radial-gradient(1200px 700px at 30% 0%, #1e2a26, var(--bg)); color: var(--ink); }
+    body { display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto 1fr auto; gap: 0 20px; padding: 22px 26px; overflow: hidden;
+           font: 12px/1.5 'JetBrains Mono', ui-monospace, monospace; }
+    header { grid-column: 1; display: flex; align-items: baseline; gap: 18px; padding-bottom: 14px; }
+    header h1 { margin: 0; font: 400 34px/1 'Newsreader', 'Iowan Old Style', Georgia, serif; letter-spacing: -.01em; }
+    .label { color: var(--dim); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+    #view { grid-column: 1; position: relative; align-self: start; justify-self: center; width: min(100%, calc((100vh - 170px) * 16 / 9)); aspect-ratio: 16 / 9;
+            border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: #000; }
+    #view canvas { width: 100% !important; height: 100% !important; display: block; }
+    #hud { position: absolute; left: 12px; top: 10px; color: rgba(255,255,255,.75); text-shadow: 0 1px 2px #000; pointer-events: none; font-size: 11px; }
+    #msg { position: absolute; left: 12px; bottom: 10px; color: #fff; text-shadow: 0 1px 2px #000; pointer-events: none; }
+    .pills { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; }
+    button { font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: var(--ink); background: rgba(16, 20, 18, .72); border: 1px solid var(--line);
+             border-radius: 999px; padding: 9px 16px; cursor: pointer; backdrop-filter: blur(6px); }
+    button:hover { border-color: rgba(236, 230, 216, .5); }
+    footer { grid-column: 1; display: flex; align-items: center; gap: 14px; padding-top: 14px; }
+    footer input[type=range] { flex: 1; accent-color: #e9c77b; }
+    #panel { grid-column: 2; grid-row: 1 / 4; overflow-y: auto; }
+    #panel .lil-gui.root { width: 100% !important; --background-color: #1a201d; --widget-color: #27302c; --focus-color: #333e39; --hover-color: #2e3833;
+                           --font-family: 'JetBrains Mono', monospace; --title-background-color: #202824; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Forgotten Knight</h1>
+    <span class="label">Anime forest · look-dev · 1280×720 preview</span>
+  </header>
+  <div id="view">
+    <div id="hud">loading…</div>
+    <div id="msg"></div>
+    <div class="pills">
+      <button id="cam">FREE CAMERA</button>
+      <button id="still">STILL</button>
+      <button id="render">RENDER</button>
+    </div>
+  </div>
+  <footer>
+    <button id="play">PLAY</button>
+    <input id="scrub" type="range" min="0" max="1" step="0.0001" value="0" />
+    <span id="time" class="label">0.00 s</span>
+  </footer>
+  <div id="panel"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
